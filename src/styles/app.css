@@ -421,6 +421,18 @@ h3 {
   padding-block: var(--space-section);
 }
 
+.section--skills {
+  background: linear-gradient(
+    to bottom,
+    rgb(255 255 255 / 52%) calc(100% - var(--space-section)),
+    transparent
+  );
+}
+
+.section--contact {
+  padding-block-start: clamp(1rem, 4vw, 3rem);
+}
+
 .section-heading {
   display: flex;
   align-items: end;

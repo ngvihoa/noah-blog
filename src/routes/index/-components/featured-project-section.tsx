@@ -6,10 +6,7 @@ import { Reveal } from '~/components/reveal'
 
 export function FeaturedProjectSection() {
   return (
-    <section
-      className="section page-shell flex flex-col justify-center lg:min-h-svh"
-      aria-labelledby="projects-title"
-    >
+    <section className="section page-shell" aria-labelledby="projects-title">
       <Reveal className="section-heading">
         <div>
           <p className="eyebrow">Featured collection</p>
