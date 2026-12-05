@@ -15,10 +15,7 @@ const supportingCardClassName = `${cardSurface} px-6 py-7 md:px-8 md:py-8`
 
 export function CareerSection() {
   return (
-    <section
-      className="section flex flex-col justify-center border-b border-[var(--line)] lg:min-h-svh"
-      aria-label="Experience and education"
-    >
+    <section className="section" aria-label="Experience and education">
       <div className="page-shell">
         <Reveal className="section-heading">
           <div>

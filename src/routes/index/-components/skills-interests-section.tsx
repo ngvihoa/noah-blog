@@ -80,10 +80,7 @@ const skillIcons: Record<Skill, LucideIcon> = {
 
 export function SkillsInterestsSection() {
   return (
-    <section
-      className="section flex flex-col justify-center border-b border-[var(--line)] bg-[rgb(255_255_255/52%)] lg:min-h-svh"
-      aria-label="Skills"
-    >
+    <section className="section section--skills" aria-label="Skills">
       <div className="page-shell">
         <Reveal className="section-heading">
           <div>

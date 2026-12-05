@@ -4,10 +4,7 @@ import { Reveal } from '~/components/reveal'
 
 export function ContactCtaSection() {
   return (
-    <section
-      className="section flex flex-col justify-center lg:min-h-[calc(100svh-6.5rem)]"
-      aria-labelledby="contact-title"
-    >
+    <section className="section section--contact" aria-labelledby="contact-title">
       <Reveal className="contact-cta page-shell">
         <div>
           <p className="eyebrow">Start a conversation</p>
