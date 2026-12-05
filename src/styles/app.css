@@ -802,6 +802,16 @@ h3 {
   color: var(--ink-soft);
 }
 
+body:has(> .cv-vault-page) {
+  display: flex;
+  min-height: 100dvh;
+  flex-direction: column;
+}
+
+.cv-vault-page {
+  flex: 1;
+}
+
 .site-footer {
   position: relative;
   z-index: 20;

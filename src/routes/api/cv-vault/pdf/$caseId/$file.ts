@@ -9,6 +9,15 @@ export const Route = createFileRoute('/api/cv-vault/pdf/$caseId/$file')({
           ...cvVaultHeaders,
           'X-Content-Type-Options': 'nosniff',
         }
+        const { cvVaultSessionState } =
+          await import('~/lib/cv-vault-auth.server')
+        if (cvVaultSessionState() !== 'authorized') {
+          return new Response('Authentication required.', {
+            status: 401,
+            headers,
+          })
+        }
+
         try {
           const { readCvPdf } = await import('~/lib/cv-vault-repo.server')
           const bytes = await readCvPdf(params.caseId, params.file)
