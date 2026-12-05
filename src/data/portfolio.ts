@@ -10,7 +10,7 @@ export const profile = {
 } as const
 
 const agentMigration =
-  'Migrated the broker-facing Agent frontend to TanStack Start, covering **80+ route modules**.'
+  'Migrated the broker-facing Agent app to TanStack Start and its APIs to oRPC.'
 const clientMigration =
   'Moved more than **15 API router groups** from Next.js to TanStack Start and oRPC for client-v2. Implemented API proxying and session integration between the legacy app and client-v2.'
 const houseReels =
@@ -24,7 +24,7 @@ const housenowProject = {
   slug: 'housenow',
   title: 'HouseNow',
   subtitle: 'Real estate marketplace',
-  period: 'August 2024 - Present',
+  period: 'August 2024 - November 2026',
   context: 'Product company · Proptech · Full-time role',
   team: '4 FE · 4 BE · 3 DES · 1-2 PM',
   role: 'Full-Stack Developer',
@@ -55,7 +55,7 @@ const housenowProject = {
     'Built an agency portal with reports by price segment, staff and listing performance tables, agency profile editing, and video management. Built advertising and investor dashboards with charts and leaderboards.',
     'Delivered residential land listings and Boost credit subscriptions across frontend and backend. Shipped Star Club Agent and a new News Feed.',
     'Built admin workflows for agent management, lead routing, discount campaigns, QR wallet top-ups, and package sales. Made the admin interface responsive and upgraded it from Next.js 15 to 16.',
-    'Shipped property-search and agent workflows, including price boards, customer management, listing creation and editing, and feng-shui home views. Added comments, likes, and optimistic updates to the Thread/Homi community.',
+    'Shipped property-search and agent workflows, including price boards, customer management, listing creation and editing, and feng-shui home views. Added comments and likes to the Thread/Homi community.',
   ],
   stack: [
     'Next.js',
@@ -250,7 +250,7 @@ export const experiences: Experience[] = [
     company: 'HouseNow JSC',
     companyUrl: 'https://www.housenow.com.vn',
     role: 'Full-Stack Developer',
-    period: 'August 2024 - Present',
+    period: 'August 2024 - November 2026',
     type: 'Full-time',
     highlights: [
       'Product company building a real estate platform that peaked at **40K+ MAU** across its applications.',
@@ -320,7 +320,10 @@ export const professionalReferences = [
   {
     name: 'Tran Phuoc Bao',
     role: 'Chief Technology Officer at HouseNow',
-    contact: { href: 'tel:0704612891', label: '0704 612 891' },
+    contact: {
+      href: 'https://www.linkedin.com/in/baotran-91/',
+      label: 'LinkedIn',
+    },
   },
   {
     name: 'Sang Le',
