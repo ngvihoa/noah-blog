@@ -1,7 +1,14 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { ArrowDownToLine, ExternalLink, Eye, FileText, X } from 'lucide-react'
+import { createFileRoute, useRouter } from '@tanstack/react-router'
+import {
+  ArrowDownToLine,
+  ExternalLink,
+  Eye,
+  EyeOff,
+  FileText,
+  X,
+} from 'lucide-react'
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { loadCvVault } from '~/lib/cv-vault'
+import { loadCvVault, lockCvVault, unlockCvVault } from '~/lib/cv-vault'
 import { cvVaultHeaders } from '~/lib/cv-vault-headers'
 
 export const Route = createFileRoute('/admin/cv')({
@@ -103,7 +110,98 @@ function ApplicationStatusSelect({
   )
 }
 
+function CvVaultLogin() {
+  const router = useRouter()
+  const [pending, setPending] = useState(false)
+  const [showPassword, setShowPassword] = useState(false)
+  const [error, setError] = useState('')
+
+  return (
+    <main className="cv-vault-page page-shell py-12 md:py-16">
+      <form
+        method="post"
+        className="mx-auto grid max-w-sm gap-4 rounded-2xl border border-[var(--line)] bg-[var(--surface-strong)] p-6 md:p-8"
+        onSubmit={async (event) => {
+          event.preventDefault()
+          if (pending) return
+          const form = event.currentTarget
+          const password = new FormData(form).get('password')
+          if (typeof password !== 'string') return
+          setPending(true)
+          setError('')
+          try {
+            const result = await unlockCvVault({ data: password })
+            if (result === 'authorized') {
+              form.reset()
+              await router.invalidate()
+            } else {
+              setError(
+                result === 'invalid'
+                  ? 'Incorrect password.'
+                  : 'The vault is temporarily unavailable.',
+              )
+            }
+          } catch {
+            setError('Could not unlock the vault. Try again.')
+          } finally {
+            setPending(false)
+          }
+        }}
+      >
+        <h1 className="!text-3xl">CV vault</h1>
+        <div className="grid gap-2 text-sm font-medium">
+          <label htmlFor="cv-vault-password">Password</label>
+          <div className="relative">
+            <input
+              id="cv-vault-password"
+              type={showPassword ? 'text' : 'password'}
+              name="password"
+              autoComplete="current-password"
+              maxLength={1024}
+              required
+              className="w-full rounded-lg border border-[var(--line)] py-2.5 pr-12 pl-3"
+            />
+            <button
+              type="button"
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+              aria-controls="cv-vault-password"
+              className="absolute inset-y-0 right-0 grid w-11 cursor-pointer place-items-center rounded-r-lg text-[var(--ink-soft)] hover:text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-[-3px]"
+              onClick={() => setShowPassword((visible) => !visible)}
+            >
+              {showPassword ? (
+                <EyeOff aria-hidden="true" size={18} />
+              ) : (
+                <Eye aria-hidden="true" size={18} />
+              )}
+            </button>
+          </div>
+        </div>
+        {error && (
+          <p role="alert" className="text-sm text-rose-800">
+            {error}
+          </p>
+        )}
+        <button
+          type="submit"
+          className="button button--primary w-fit"
+          disabled={pending}
+        >
+          {pending ? 'Unlocking…' : 'Unlock vault'}
+        </button>
+      </form>
+    </main>
+  )
+}
+
 function CvVault() {
+  const vault = Route.useLoaderData()
+  return vault.state === 'locked' ? <CvVaultLogin /> : <CvVaultDashboard />
+}
+
+function CvVaultDashboard() {
+  const router = useRouter()
+  const [lockError, setLockError] = useState(false)
+  const [locking, setLocking] = useState(false)
   const vault = Route.useLoaderData()
   const [query, setQuery] = useState('')
   const [preview, setPreview] = useState<{ url: string; name: string } | null>(
@@ -125,8 +223,33 @@ function CvVault() {
       : []
 
   return (
-    <main className="page-shell py-12 md:py-16">
-      <h1 className="mb-6 !text-3xl">CV vault</h1>
+    <main className="cv-vault-page page-shell py-12 md:py-16">
+      <div className="mb-6 flex items-center justify-between gap-4">
+        <h1 className="!text-3xl">CV vault</h1>
+        {(vault.state === 'ready' || vault.state === 'repo-unavailable') && (
+          <button
+            type="button"
+            className="text-link"
+            disabled={locking}
+            onClick={async () => {
+              setLocking(true)
+              setLockError(false)
+              try {
+                await lockCvVault()
+                setPreview(null)
+                await router.invalidate()
+              } catch {
+                setLockError(true)
+              } finally {
+                setLocking(false)
+              }
+            }}
+          >
+            Lock vault
+          </button>
+        )}
+      </div>
+      {lockError && <p role="alert">Could not lock the vault. Try again.</p>}
       <dialog
         ref={previewDialog}
         aria-labelledby="cv-preview-title"
@@ -170,6 +293,9 @@ function CvVault() {
         )}
       </dialog>
       {vault.state === 'unavailable' && (
+        <p role="alert">The vault is temporarily unavailable.</p>
+      )}
+      {vault.state === 'repo-unavailable' && (
         <p role="alert">The vault repository is temporarily unavailable.</p>
       )}
       {vault.state === 'ready' && (
