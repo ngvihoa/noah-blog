@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { buildCvDownloadFilename } from './cv-vault-filename'
 
 const caseId = /^[a-z0-9][a-z0-9-]{0,79}$/
 const pdfName = /^[A-Za-z0-9][A-Za-z0-9._-]{0,110}\.pdf$/
@@ -184,5 +185,8 @@ export async function readCvPdf(id: string, file: string) {
   ) {
     return null
   }
-  return bytes
+  return {
+    bytes,
+    downloadName: buildCvDownloadFilename(entry.position, file),
+  }
 }

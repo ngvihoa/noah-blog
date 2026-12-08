@@ -20,8 +20,8 @@ export const Route = createFileRoute('/api/cv-vault/pdf/$caseId/$file')({
 
         try {
           const { readCvPdf } = await import('~/lib/cv-vault-repo.server')
-          const bytes = await readCvPdf(params.caseId, params.file)
-          if (!bytes)
+          const pdf = await readCvPdf(params.caseId, params.file)
+          if (!pdf)
             return new Response('PDF missing, invalid, or too large.', {
               status: 404,
               headers,
@@ -29,11 +29,11 @@ export const Route = createFileRoute('/api/cv-vault/pdf/$caseId/$file')({
           const disposition = new URL(request.url).searchParams.has('download')
             ? 'attachment'
             : 'inline'
-          return new Response(bytes, {
+          return new Response(pdf.bytes, {
             headers: {
               ...headers,
               'Content-Type': 'application/pdf',
-              'Content-Disposition': `${disposition}; filename="${params.file}"`,
+              'Content-Disposition': `${disposition}; filename="${pdf.downloadName}"`,
               'Cross-Origin-Resource-Policy': 'same-origin',
               'Content-Security-Policy': "frame-ancestors 'self'",
             },

@@ -28,7 +28,7 @@ cases/example-full-stack/
 }
 ```
 
-Company, position, creation date, and the versions array are required. The link, note, sent marker, and version labels are optional. Store dates as YYYY-MM-DD. Use lowercase letters, digits, and hyphens for case IDs, and simple ASCII filenames ending in `.pdf`. Keep files at or below 4 MiB for dashboard preview/download.
+Company, position, creation date, and the versions array are required. The link, note, sent marker, and version labels are optional. Store dates as YYYY-MM-DD. Use lowercase letters, digits, and hyphens for case IDs, and simple ASCII filenames ending in `.pdf` (such as `draft.pdf`, `v1.pdf`, `v2.pdf`) inside the vault. Keep files at or below 4 MiB for dashboard preview/download. When serving or downloading a PDF from `/admin/cv`, the dashboard formats the download filename as `<job title> - <ASCII owner name> - <version>.pdf` (for example, `Frontend Developer - Nguyen Viet Hoa - v1.pdf`).
 
 Keep one working draft per case. For a new case, use `draft.pdf` and one editable source. During review, regenerate that PDF in place. If the case already has an unfinalized PDF listed in `versions`, keep using its filename and update its source in place. A draft edit adds no new version entry. Git can track draft changes under the same filename.
 

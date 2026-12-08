@@ -9,6 +9,7 @@ import {
 } from 'lucide-react'
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { loadCvVault, lockCvVault, unlockCvVault } from '~/lib/cv-vault'
+import { buildCvDownloadFilename } from '~/lib/cv-vault-filename'
 import { cvVaultHeaders } from '~/lib/cv-vault-headers'
 
 export const Route = createFileRoute('/admin/cv')({
@@ -204,9 +205,11 @@ function CvVaultDashboard() {
   const [locking, setLocking] = useState(false)
   const vault = Route.useLoaderData()
   const [query, setQuery] = useState('')
-  const [preview, setPreview] = useState<{ url: string; name: string } | null>(
-    null,
-  )
+  const [preview, setPreview] = useState<{
+    url: string
+    name: string
+    downloadName: string
+  } | null>(null)
   const previewDialog = useRef<HTMLDialogElement>(null)
   useEffect(() => {
     const dialog = previewDialog.current
@@ -271,6 +274,7 @@ function CvVaultDashboard() {
               <a
                 className="text-link !text-sm"
                 href={preview.url + '?download'}
+                download={preview.downloadName}
               >
                 Download PDF
               </a>
@@ -362,6 +366,10 @@ function CvVaultDashboard() {
                 <ul className="mt-3">
                   {entry.versions.map(({ file, createdAt, label }) => {
                     const url = `/api/cv-vault/pdf/${encodeURIComponent(entry.id)}/${encodeURIComponent(file)}`
+                    const downloadName = buildCvDownloadFilename(
+                      entry.position,
+                      file,
+                    )
                     return (
                       <li
                         key={file}
@@ -388,16 +396,21 @@ function CvVaultDashboard() {
                             className="text-link !text-xs"
                             type="button"
                             onClick={() =>
-                              setPreview({ url, name: label ?? file })
+                              setPreview({
+                                url,
+                                name: label ?? file,
+                                downloadName,
+                              })
                             }
-                            aria-label={`Preview ${file}`}
+                            aria-label={`Preview ${downloadName}`}
                           >
                             <Eye aria-hidden="true" size={15} /> Preview
                           </button>
                           <a
                             className="text-link !text-xs"
                             href={url + '?download'}
-                            aria-label={`Download ${file}`}
+                            download={downloadName}
+                            aria-label={`Download ${downloadName}`}
                           >
                             <ArrowDownToLine aria-hidden="true" size={15} />{' '}
                             Download
