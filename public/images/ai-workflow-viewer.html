@@ -9176,7 +9176,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
       function writeStored() {
         try {
-          if (readerPaused) localStorage.removeItem(STORAGE_KEY);
+          if (readerPaused) localStorage.setItem(STORAGE_KEY, 'still');
           else localStorage.setItem(STORAGE_KEY, 'live');
         } catch (_) {}
       }
@@ -9328,7 +9328,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       createFlows();
       html.setAttribute('data-motion-capable', 'true');
       btn.hidden = false;
-      readerPaused = readStored() !== 'live';
+      var storedMotion = readStored();
+      var defaultLive = new URLSearchParams(window.location.search).get('motion') === 'live';
+      readerPaused = storedMotion === 'still' || (storedMotion !== 'live' && !defaultLive);
       btn.addEventListener('click', function () { setPaused(!readerPaused); });
       if (motionQuery) {
         if (typeof motionQuery.addEventListener === 'function') motionQuery.addEventListener('change', render);

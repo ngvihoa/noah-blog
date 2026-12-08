@@ -21,7 +21,7 @@ export function AiWorkflowSection() {
         <Reveal delay={0.1}>
           <iframe
             title="Interactive AI workflow"
-            src="/images/ai-workflow-viewer.html?theme=light"
+            src="/images/ai-workflow-viewer.html?theme=light&motion=live"
             className="block h-[520px] w-full rounded-2xl border-0 lg:h-[560px]"
             loading="lazy"
           />
