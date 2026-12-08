@@ -11,10 +11,10 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="site-header__inner page-shell">
-        <Link className="brand" to="/" aria-label="Noah, Viết Hòa, home">
+        <Link className="brand" to="/" aria-label="Noah, Nguyễn Viết Hòa, home">
           <BrandMark priority />
           <span className="brand__name">Noah</span>
-          <span className="brand__role">{profile.role}</span>
+          <span className="brand__role">{profile.name}</span>
         </Link>
 
         <div className="site-header__actions">
