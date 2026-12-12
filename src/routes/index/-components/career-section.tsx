@@ -84,29 +84,28 @@ export function CareerSection() {
 
           <div className="flex self-start flex-col gap-[var(--space-card-gap)]">
             <Reveal as="article" className={cardClassName} delay={0.08}>
-              <p className="eyebrow">Education</p>
-              <h3 className="mb-2 text-[clamp(1.8rem,3vw,2.6rem)]">
-                {education.degree}
-              </h3>
-              <p>{education.school}</p>
-              <dl className="mt-11 grid gap-5">
-                <div className="border-t border-[var(--line)] pt-[18px]">
-                  <dt className="mb-[5px] text-xs font-bold tracking-[0.11em] text-[var(--ink-soft)] uppercase md:text-sm">
-                    Period
-                  </dt>
-                  <dd className="m-0 text-xs font-bold md:text-sm">
-                    {education.period}
-                  </dd>
-                </div>
-                <div className="border-t border-[var(--line)] pt-[18px]">
-                  <dt className="mb-[5px] text-xs font-bold tracking-[0.11em] text-[var(--ink-soft)] uppercase md:text-sm">
-                    GPA
-                  </dt>
-                  <dd className="m-0 text-xs font-bold md:text-sm">
-                    {education.gpa}
-                  </dd>
-                </div>
-              </dl>
+              <h3 className="eyebrow">Education</h3>
+              <ul className="m-0 list-none p-0">
+                {education.map(({ degree, school, status, period, gpa }) => (
+                  <li
+                    className="mt-6 border-t border-[var(--line)] pt-6 first:mt-0 first:border-t-0 first:pt-0"
+                    key={degree}
+                  >
+                    <h4 className="mb-2 text-[clamp(1.5rem,2.5vw,2rem)]">
+                      {degree}
+                    </h4>
+                    <p className="mb-2">{school}</p>
+                    <p className="m-0 text-xs font-bold text-[var(--primary-dark)] md:text-sm">
+                      {status ?? period}
+                    </p>
+                    {gpa && (
+                      <p className="mt-1 mb-0 text-xs font-bold md:text-sm">
+                        GPA: {gpa}
+                      </p>
+                    )}
+                  </li>
+                ))}
+              </ul>
             </Reveal>
             <Reveal
               as="article"

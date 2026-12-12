@@ -301,12 +301,19 @@ export const experiences: Experience[] = [
   },
 ]
 
-export const education = {
-  school: 'VNU - Ho Chi Minh City University of Technology',
-  degree: 'Bachelor of Computer Science',
-  period: 'September 2020 - November 2024',
-  gpa: '8.34 / 10',
-} as const
+export const education = [
+  {
+    school: 'University of Science, VNU-HCM (HCMUS)',
+    degree: 'Master’s in Data Science',
+    status: 'In progress',
+  },
+  {
+    school: 'VNU - Ho Chi Minh City University of Technology',
+    degree: 'Bachelor of Computer Science',
+    period: 'September 2020 - November 2024',
+    gpa: '8.34 / 10',
+  },
+]
 
 export const academicAchievements = [
   { title: 'OISP Scholarship', detail: 'Awarded for four semesters' },
