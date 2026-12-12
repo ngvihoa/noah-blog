@@ -308,7 +308,7 @@ export const education = [
     status: 'In progress',
   },
   {
-    school: 'VNU - Ho Chi Minh City University of Technology',
+    school: 'University of Technology, VNU-HCM (HCMUT)',
     degree: 'Bachelor of Computer Science',
     period: 'September 2020 - November 2024',
     gpa: '8.34 / 10',
