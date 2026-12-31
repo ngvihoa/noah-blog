@@ -73,7 +73,7 @@ export function renderContactConfirmationEmail({
 <tr><td style="padding:20px;background-color:#f7f5ff;border-radius:10px;font-size:16px;line-height:1.75;overflow-wrap:anywhere;word-break:break-word;">${content}</td></tr>
 <tr><td style="padding:24px 0 0;color:#526078;font-size:14px;line-height:1.6;">If you’d like to share anything else in the meantime, simply reply to this email or write to <a href="${replyUrl}" style="color:#5140cc;text-decoration:underline;">${ownerEmail}</a>.</td></tr>
 </table></td></tr>
-<tr><td style="padding:22px 12px;color:#526078;font-size:12px;line-height:1.6;">Best regards,<br />Noah / Nguyễn Viết Hòa · Software Developer</td></tr>
+<tr><td style="padding:22px 12px;color:#526078;font-size:12px;line-height:1.6;">Best regards,<br />Noah / Nguyễn Viết Hòa · Software / Full-Stack Developer</td></tr>
 </table></td></tr></table>
 </body></html>`
 }

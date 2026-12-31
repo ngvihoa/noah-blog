@@ -61,9 +61,7 @@ done_step
 
 step "Warm Tectonic package cache with the CV builds"
 cv_build="$(mktemp -d)"
-(cd pdf-cv && for tex in cv.tex cv-frontend.tex; do
-  tectonic -X compile --outdir "$cv_build" "$tex" >/dev/null
-done)
+(cd pdf-cv && tectonic -X compile --outdir "$cv_build" cv.tex >/dev/null)
 rm -rf "$cv_build"
 done_step
 

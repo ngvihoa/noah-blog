@@ -11,6 +11,8 @@ export function CvDownloadMenu({ onOpen }: { onOpen: () => void }) {
   }
 
   useEffect(() => {
+    if (cvVariants.length <= 1) return
+
     function handlePointerDown(event: PointerEvent) {
       if (
         event.target instanceof Node &&
@@ -23,6 +25,23 @@ export function CvDownloadMenu({ onOpen }: { onOpen: () => void }) {
     document.addEventListener('pointerdown', handlePointerDown)
     return () => document.removeEventListener('pointerdown', handlePointerDown)
   }, [])
+
+  if (cvVariants.length === 1) {
+    const [{ fileName }] = cvVariants
+    return (
+      <a
+        className="button button--secondary cv-menu__trigger"
+        href={`/cv/${fileName}`}
+        download={fileName}
+        aria-label="Download CV (PDF)"
+        onClick={onOpen}
+      >
+        <span className="cv-menu__label-desktop">Download CV</span>
+        <span className="cv-menu__label-mobile">CV</span>
+        <Download aria-hidden="true" />
+      </a>
+    )
+  }
 
   return (
     <details

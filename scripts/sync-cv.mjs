@@ -1,5 +1,5 @@
 import console from 'node:console'
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { mkdir, readdir, readFile, unlink, writeFile } from 'node:fs/promises'
 import { URL } from 'node:url'
 
 const variants = JSON.parse(
@@ -21,11 +21,20 @@ const files = await Promise.all(
   }),
 )
 
+const activeFileNames = new Set(files.map(({ fileName }) => fileName))
+
 await mkdir(outputDirectory, { recursive: true })
+const existingEntries = await readdir(outputDirectory)
+await Promise.all(
+  existingEntries
+    .filter((name) => name.endsWith('.pdf') && !activeFileNames.has(name))
+    .map((name) => unlink(new URL(name, outputDirectory))),
+)
+
 await Promise.all(
   files.map(({ fileName, contents }) =>
     writeFile(new URL(fileName, outputDirectory), contents),
   ),
 )
 
-console.log(`Synced ${files.length} CV PDFs to public/cv.`)
+console.log(`Synced ${files.length} CV PDF(s) to public/cv.`)

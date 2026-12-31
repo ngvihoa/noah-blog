@@ -1,7 +1,7 @@
 const focusItems = [
   { label: 'Building with', value: 'React, Next.js & TypeScript' },
   { label: 'Working across', value: 'Frontend & backend APIs' },
-  { label: 'Open to', value: 'Software & Frontend Developer roles' },
+  { label: 'Open to', value: 'Software & Full-Stack roles' },
 ] as const
 
 export function FocusStrip() {
