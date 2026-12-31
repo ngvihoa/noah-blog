@@ -53,7 +53,7 @@ const skillIcons: Record<Skill, LucideIcon> = {
   Zod: Diamond,
   'Tailwind CSS': Waves,
   'shadcn/ui': Component,
-  'Technical SEO': CodeXml,
+  'Technical SEO / GEO': CodeXml,
   'Node.js': Hexagon,
   Express: Server,
   oRPC: ArrowLeftRight,

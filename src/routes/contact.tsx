@@ -10,7 +10,7 @@ export const Route = createFileRoute('/contact')({
     seoHead({
       title: 'Contact | Nguyễn Viết Hòa (Noah)',
       description:
-        'Contact Nguyễn Viết Hòa (Noah) about Software Developer and Frontend Developer opportunities.',
+        'Contact Nguyễn Viết Hòa (Noah) about Software and Full-Stack Developer opportunities.',
       path: '/contact',
     }),
   component: ContactPage,
@@ -22,7 +22,7 @@ function ContactPage() {
       <header className="contact-page__intro">
         <h1>Let’s work together.</h1>
         <p>
-          I’m open to Software Developer and Frontend Developer roles.
+          I’m open to Software and Full-Stack Developer roles.
           <br />
           Open to onsite, hybrid, or remote work.
         </p>

@@ -10,7 +10,7 @@ export function ContactCtaSection() {
           <p className="eyebrow">Start a conversation</p>
           <h2 id="contact-title">Looking for a developer?</h2>
           <p>
-            I’m open to Software Developer and Frontend Developer roles, onsite,
+            I’m open to Software and Full-Stack Developer roles, onsite,
             hybrid, or remote. Let’s talk about your team.
           </p>
         </div>

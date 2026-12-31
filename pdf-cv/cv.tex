@@ -1,4 +1,4 @@
-% Updated content using the original cv_4.tex template and resume.cls styling.
+% Single general CV using the original cv_4.tex template and resume.cls styling.
 % Polished with ASD-STE100 principles; build with pdfLaTeX or Tectonic (shell escape disabled).
 \documentclass{resume}
 \usepackage[a4paper,left=0.5in,top=0.4in,right=0.5in,bottom=0.4in]{geometry}
@@ -11,11 +11,7 @@
 \setlength{\parfillskip}{0pt plus 1fil}
 \setlength{\parskip}{4.5pt plus 1pt}
 \linespread{1.04}
-\ifdefined\cvFrontend
-  \newcommand{\targetRole}{Frontend Developer}
-\else
-  \newcommand{\targetRole}{Software Developer}
-\fi
+\newcommand{\targetRole}{Software / Full-Stack Developer}
 \hypersetup{pdftitle={Nguyen Viet Hoa - \targetRole},pdfauthor={Nguyen Viet Hoa}}
 \urlstyle{same}
 \newcommand{\cvurl}[2]{\href{https://#1}{\nolinkurl{#2}}}
@@ -26,20 +22,9 @@
 \address{\targetRole}
 \address{{\small 0983 786 674 $\cdot$ \href{mailto:nvhoa29702@gmail.com}{nvhoa29702@gmail.com} $\cdot$ \href{https://www.noah.io.vn/}{Portfolio} $\cdot$ \href{https://www.linkedin.com/in/nvhoa29b02/}{LinkedIn} $\cdot$ \href{https://github.com/ngvihoa}{GitHub}}}
 
-\newcommand{\architectureMigration}{Migrated the Agent and Client apps to TanStack Start and their APIs to oRPC, with WebViews, API proxying, and session handling. Guided AI agents with Linear specs, reference routes, and behavior rules to migrate scoped route groups. Scheduled an agent to sync frontend changes and flag diffs for review.}
-\newcommand{\homepagePerformance}{Optimized homepage rendering. Reduced initial DOM elements by \textbf{$\sim$25\%} and HTML document size by \textbf{$\sim$40\%}.}
-\newcommand{\houseNowSEO}{Implemented technical SEO, search landing pages, JSON-LD, video SEO, and llms.txt. Improved HouseNow's Geolify score from \textbf{54} to \textbf{74}.}
-\newcommand{\houseNowAPIs}{Contributed to backend APIs with oRPC, Prisma, and Kysely. Migrated tRPC routers to oRPC and reduced average serialized payloads by up to \textbf{39.4\%} on optimized endpoints.}
-\newcommand{\houseReels}{Co-built and launched HouseReels (\textbf{21K+} videos, \textbf{450K+} views). Improved video upload and processing with Bunny Stream status updates, and added YouTube publishing through Google OAuth.}
-\newcommand{\brokerMonetization}{Contributed to broker payments, paid packages, and in-app purchases (\textbf{$\sim$10\%} of company revenue). Contributed to ad-management workflows for \textbf{$\sim$300} campaigns.}
-
 \begin{document}
 
-\ifdefined\cvFrontend
-\noindent Frontend developer with 2+ years of experience. I build web and mobile interfaces with React, Next.js, TanStack Start, React Native (Expo), and TypeScript, and contribute to backend APIs with oRPC, Prisma, and Kysely.
-\else
-\noindent Software developer with 2+ years of experience. I build web and mobile products with TypeScript, React, Next.js, and TanStack Start, and contribute to backend APIs and SQL data layers with oRPC, Prisma, and Kysely.
-\fi
+\noindent Software developer with 2+ years of experience. I build web and mobile products with TypeScript, React, Next.js, TanStack Start, and React Native (Expo), and contribute to backend APIs and SQL data layers with oRPC, Prisma, and Kysely.
 \par
 
 \begin{rSection}{Education}
@@ -49,40 +34,25 @@ Bachelor of Computer Science\hfill {\bf GPA:} 8.34/10
 
 \begin{rSection}{Experiences}
 \begin{rSubsection}{HouseNow JSC}{Aug 2024 - Nov 2026}{Full-Stack Developer}{Full-time}
-\item[] Product company building a real estate platform that peaked at \textbf{40K+ MAU} across its applications.
-\ifdefined\cvFrontend
-\item \homepagePerformance{} \houseNowSEO
-\item \architectureMigration
-\item \houseReels
-\item Reduced Next.js local build output files by \textbf{67\%}.
-\item \brokerMonetization
-\item \houseNowAPIs
-\item Built the agent dashboard, responsive admin tools, the HouseNow \(\times\) BIDV landing page, and the mobile Partner Loan Portal.
-\else
-\item \architectureMigration
-\item \houseNowAPIs
-\item Delivered residential land listings and Boost credit subscriptions across frontend and backend. Built the agent dashboard, loan workflows, and an agency portal with business reports.
-\item \homepagePerformance{} \houseNowSEO
-\item \houseReels
-\item \brokerMonetization
-\item Reduced Next.js local build output files by \textbf{67\%}.
-\fi
+\item[] Product company building a real estate marketplace (\textbf{25,000+} listings) across web, mobile WebViews, and partner portals.
+\item Migrated consumer and broker web apps, mobile WebViews, and core APIs from Next.js/tRPC to TanStack Start and oRPC with API proxying and session handling. Guided spec-driven AI agents with reference routes, CI alerts, and scheduled diff sync for incremental migration.
+\item Optimized homepage rendering (\textbf{$\sim$25\%} fewer initial DOM elements, \textbf{$\sim$40\%} smaller HTML) and Next.js build output. Implemented technical SEO and GEO (dynamic landing pages, JSON-LD, video SEO, llms.txt).
+\item Built and optimized backend APIs with oRPC, Prisma, and Kysely, migrating tRPC routers and reducing average serialized payloads by up to \textbf{$\sim$40\%} on optimized endpoints.
+\item Delivered full-stack product and partner workflows, including residential land listings, boost credit subscriptions, agency and developer analytics dashboards, home-loan landing pages, mobile Partner Loan Portal, and responsive admin tools (upgraded to Next.js 16).
+\item Co-built and launched HouseReels (\textbf{21K+} videos, \textbf{450K+} views); optimized end-to-end video upload and processing with streaming webhook updates, live replacement fallback, and YouTube publishing via Google OAuth.
+\item Contributed to broker monetization flows (wallet payments, paid packages, mobile in-app purchases; \textbf{$\sim$10\%} of company revenue) and self-serve ad-management workflows.
 \end{rSubsection}
-\begin{rSubsection}{CarNow VN (The Now Project)}{Aug 2024 - May 2026}{Frontend Developer}{Full-time}
-\item Rebuilt the CarNow marketplace in Next.js, with search, filters, listing details, dealer profiles, and video. Added dynamic XML sitemaps and crawl rules.
-\item Improved used-car valuation and built a new-car price calculator for trims, options, and local registration fees.
-\item Built dealer inventory analytics and lead matching in NowAuto. Contributed to the frontend, tRPC APIs, and MySQL data layer.
-\end{rSubsection}
-\begin{rSubsection}{Truong Minh Thinh Technology JSC}{Jun 2023 - Aug 2023}{Frontend Intern}{Full-time}
-\item Built responsive web interfaces from Figma designs across two projects.
-\item Converted a fitness website from Webpack to Angular 15.
+\begin{rSubsection}{CarNow}{Aug 2024 - May 2026}{Frontend Developer}{Full-time}
+\item Rebuilt the CarNow marketplace in Next.js across search, advanced filters, listing details, dealer profiles, and video; added dynamic XML sitemaps and crawl rules.
+\item Improved used-car valuation and built a new-car on-road price calculator for trims, options, and local registration fees.
+\item Built dealer inventory analytics and lead matching in the companion dealer mobile app across frontend, tRPC APIs, and the MySQL data layer.
 \end{rSubsection}
 \end{rSection}
 
 \begin{rSection}{Skills and Knowledge}
 \begin{tabularx}{\linewidth}{@{}>{\bfseries}l@{\hspace{2.5ex}}X@{}}
 Languages: & TypeScript, JavaScript\\
-Frontend: & React, Next.js, TanStack Start, React Native (Expo), React Query, TanStack Table, React Hook Form, Zod, Tailwind CSS, shadcn/ui, Technical SEO\\
+Frontend: & React, Next.js, TanStack Start, React Native (Expo), React Query, TanStack Table, React Hook Form, Zod, Tailwind CSS, shadcn/ui, Technical SEO / GEO\\
 Backend: & Node.js, Express, oRPC, Prisma, Kysely, SQL / MySQL, PostgreSQL\\
 AI tools: & Claude Code, Codex, Gemini, Amp, T3 Code, OpenCode
 \end{tabularx}

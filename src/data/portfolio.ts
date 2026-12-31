@@ -9,14 +9,10 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/nvhoa29b02/',
 } as const
 
-const agentMigration =
-  'Migrated the broker-facing Agent app to TanStack Start and its APIs to oRPC.'
-const clientMigration =
-  'Moved more than **15 API router groups** from Next.js to TanStack Start and oRPC for client-v2. Implemented API proxying and session integration between the legacy app and client-v2.'
 const houseReels =
   'Co-built and launched HouseReels (**21K+** videos, **450K+** views) and the agent dashboard.'
 const videoUpload =
-  'Optimized the end-to-end video upload flow, from file selection and transfer to processing and playback. Added Bunny Stream webhook updates, thumbnails while transcoding, and kept existing videos live until replacements were ready. Integrated publishing to YouTube with Google OAuth.'
+  'Optimized the end-to-end video upload and processing pipeline with streaming webhook status updates, transcoding thumbnails, zero-downtime replacement, and YouTube publishing via Google OAuth.'
 const homepageRendering =
   'Optimized homepage rendering, with production before/after measurements showing **~25% fewer initial DOM elements** and **~40% smaller HTML documents**.'
 
@@ -26,36 +22,21 @@ const housenowProject = {
   subtitle: 'Real estate marketplace',
   period: 'August 2024 - November 2026',
   context: 'Product company · Proptech · Full-time role',
-  team: '4 FE · 4 BE · 3 DES · 1-2 PM',
+  team: 'Cross-functional product team',
   role: 'Full-Stack Developer',
   summary:
     'A proptech marketplace for buying and exploring homes in Vietnam, with 25,000+ listings, short-video property browsing, home-loan services, and tools for real estate agents across web and mobile.',
   contributions: [
-    agentMigration +
-      ' Continued development on the Next.js website during the migration.',
-    'Migrated API routers from tRPC to oRPC across admin, Agent, and Client apps.',
-    clientMigration +
-      ' The migration covered API groups including project, listing, tower, me, and investorProfile, plus WebViews for property search, video, payments, news, investor profiles, and the zoning map.',
-    'Scoped the migration with AI agents using Linear specs, previously migrated routes, and behavior requirements. Had agents trace API dependencies from the UI and implement changes in small groups of related pages, moving only the APIs those features used and updating existing callers while the original frontend was still active.',
-    'Copied UI to the new codebase while preserving existing implementations for QA. Set up CI to flag frontend changes that affected copied pages and notify their authors, plus a scheduled agent that synced changes and notified me to review the diff.',
-    'Prepared version-based routing in React Native and used an OTA update to switch users to the new codebase after the full frontend migration and its supporting changes were live in production.',
-    houseReels,
-    'Contributed to broker monetization flows, including payments, paid packages, and in-app purchases, generating around **10%** of company revenue.',
-    'Contributed to broker ad-management workflows supporting **~300** campaigns.',
+    'Migrated the broker-facing and consumer web applications, mobile WebViews (property search, video, payments, news, zoning map), and core APIs from Next.js and tRPC to TanStack Start and oRPC, implementing backward-compatible API proxying and session integration while continuing feature delivery and optimizing Next.js build output on the legacy web app.',
+    'Scoped and executed the incremental migration with AI agents guided by product specs, reference routes, and behavior rules—tracing UI-to-API dependencies by page group, preserving legacy routes for QA, and using CI alerts plus a scheduled sync agent to flag diffs for review.',
+    'Coordinated the mobile cutover using version-based WebView routing in React Native and an OTA update after the migrated web app and supporting APIs were live in production.',
+    houseReels + ' ' + videoUpload,
     homepageRendering +
-      ' Addressed layout shifts and main-thread blocking, removed redundant RPC calls, and fixed oRPC batching.',
-    'Reduced Next.js build output files by **67%**, measured in comparable local builds.',
-    'Contributed to backend APIs using oRPC, Prisma, and Kysely; optimized API responses, reducing average serialized payload sizes by up to **39.4%**.',
-    videoUpload,
-    'Developed data-heavy interfaces with React Query.',
-    "Implemented technical SEO and AI search for HouseNow, including metadata, canonical URLs, sitemaps, robots.txt, search landing pages by property type, location, price, and size, JSON-LD by page template, video SEO, and llms.txt. Improved HouseNow's Geolify score from **54** to **74**.",
-    'Built internal tools for loan profiles, projects, transactions, videos, and promotions, plus investor dashboards for Masterise and agency partners.',
-    'Built the HouseNow × BIDV loan landing page and admin workflows for loan leads and applications for BIDV, MB, and VietinBank. Built a mobile Partner Loan Portal with appointments, status filters, and search.',
-    'Built SEO-ready landing and detail pages with lead forms for primary developments, social housing, and investor profiles such as Masterise Homes.',
-    'Built an agency portal with reports by price segment, staff and listing performance tables, agency profile editing, and video management. Built advertising and investor dashboards with charts and leaderboards.',
-    'Delivered residential land listings and Boost credit subscriptions across frontend and backend. Shipped Star Club Agent and a new News Feed.',
-    'Built admin workflows for agent management, lead routing, discount campaigns, QR wallet top-ups, and package sales. Made the admin interface responsive and upgraded it from Next.js 15 to 16.',
-    'Shipped property-search and agent workflows, including price boards, customer management, listing creation and editing, and feng-shui home views. Added comments and likes to the Thread/Homi community.',
+      ' Addressed layout shifts, main-thread blocking, redundant RPC calls, and oRPC batching.',
+    'Contributed to backend APIs using oRPC, Prisma, and Kysely, reducing average serialized payload sizes by **up to ~40%** on optimized endpoints, and built data-heavy interfaces with React Query.',
+    'Implemented technical SEO and GEO (Generative Engine Optimization) across metadata, canonical URLs, dynamic search landing pages, template-based JSON-LD, video SEO, sitemaps, robots.txt, and llms.txt.',
+    'Contributed to broker monetization flows across frontend and backend—including wallet payments, paid packages, boost credit subscriptions, and mobile in-app purchases generating around **10%** of company revenue—along with broker ad-management workflows.',
+    'Built partner-facing portals and responsive internal admin workflows across web and mobile: agency and property-developer analytics dashboards (charts, performance tables, leaderboards), home-loan landing pages and a mobile Partner Loan Portal, listing and lead management tools, and an admin upgrade from Next.js 15 to 16.',
   ],
   stack: [
     'Next.js',
@@ -118,12 +99,12 @@ const carNowProject = {
   context: 'Full-time role · Automotive marketplace',
   role: 'Frontend Developer',
   summary:
-    "The Now Project's marketplace for new and used cars in Vietnam, with dealer profiles, car valuation, short videos, and NowAuto, a mobile app for car brokers and dealers.",
+    'A marketplace for new and used cars in Vietnam, with dealer profiles, car valuation, short videos, and a companion mobile app for car brokers and dealers.',
   contributions: [
     'Rebuilt the CarNow website, including the homepage, new and used car search with advanced filters, listing details, dealer profiles, and the video page.',
     'Built the car valuation flow and results page, an on-road price calculator for new cars with trims, options, and registration fees, and a voucher page.',
     'Implemented technical SEO for search, listing, and dealer profile pages, including internal link titles, sitemaps, and robots.txt.',
-    'Contributed to NowAuto, the mobile app for car brokers and dealers. Built tools for car listings with photo and video uploads, dealer inventory, lead details, and video boosting.',
+    'Contributed to the companion mobile app for car brokers and dealers. Built tools for car listings with photo and video uploads, dealer inventory, lead details, and video boosting.',
     'Added video-feed onboarding questions about make, body type, and color, and used the answers to help match leads with dealer inventory.',
   ],
   stack: [
@@ -253,32 +234,30 @@ export const experiences: Experience[] = [
     period: 'August 2024 - November 2026',
     type: 'Full-time',
     highlights: [
-      'Product company building a real estate platform that peaked at **40K+ MAU** across its applications.',
-      'Migrated the Agent and Client apps to TanStack Start, including frontend routes and mobile WebViews. Ported API routers in both apps to oRPC and integrated API proxying and session handling.',
-      'Reduced Next.js build output files by **67%**, measured in comparable local builds.',
+      'Product company building a multi-app real estate marketplace (**25,000+** listings) across web, mobile WebViews, and partner portals.',
+      'Migrated the consumer and broker web applications, mobile WebViews, and core APIs from Next.js and tRPC to TanStack Start and oRPC, including backward-compatible API proxying and cross-app session handling; optimized Next.js build output on the legacy web app.',
       houseReels +
-        ' Built advertising and investor dashboards with charts and leaderboards, including dashboards for Masterise and agency partners.',
+        ' Built analytics dashboards for property developers and agency partners.',
       videoUpload,
-      'Contributed to broker monetization flows, including payments, paid packages, and in-app purchases, generating around **10%** of company revenue.',
-      'Contributed to broker ad-management workflows supporting **~300** campaigns.',
-      'Contributed to backend APIs using oRPC, Prisma, and Kysely; optimized API responses, reducing average serialized payload sizes by up to **39.4%**.',
+      'Contributed to broker monetization flows (wallet payments, paid packages, credit subscriptions, and mobile in-app purchases), generating around **10%** of company revenue, and built self-serve ad-management workflows.',
+      'Contributed to backend APIs using oRPC, Prisma, and Kysely; optimized API responses, reducing average serialized payload sizes by **up to ~40%**.',
       homepageRendering,
-      "Implemented technical SEO, search landing pages, JSON-LD, video SEO, and llms.txt. Improved HouseNow's Geolify score from **54** to **74**.",
-      'Delivered residential land listings and Boost credit subscriptions across frontend and backend. Built the HouseNow × BIDV landing page, admin loan workflows, and the mobile Partner Loan Portal.',
+      'Implemented technical SEO and GEO (Generative Engine Optimization), including dynamic search landing pages, structured JSON-LD, video SEO, sitemaps, and llms.txt.',
+      'Built home-loan landing pages, partner loan workflows, and a mobile Partner Loan Portal with appointment tracking, status filtering, and search.',
     ],
     source: 'https://www.housenow.com.vn',
     sourceLabel: 'Visit the live product',
   },
   {
     label: 'Experience',
-    company: 'CarNow VN',
+    company: 'CarNow',
     role: carNowProject.role,
     period: carNowProject.period,
     type: 'Full-time',
     highlights: [
-      "Rebuilt CarNow's Next.js marketplace across search, advanced filtering, listing details, dealer profiles, and video. Implemented dynamic XML sitemaps and crawl rules.",
+      "Rebuilt CarNow's Next.js marketplace across search, advanced filtering, listing details, dealer profiles, and short video. Implemented dynamic XML sitemaps and crawl rules.",
       'Improved used-car valuation and built a new-car on-road price calculator for trims, options, and location-specific registration fees.',
-      'Built dealer inventory analytics and lead matching in NowAuto, contributing to the frontend, tRPC APIs, and data layer.',
+      'Built dealer inventory analytics and lead-matching tools in the companion dealer mobile app, contributing to the frontend, tRPC APIs, and MySQL data layer.',
     ],
     source: `/projects#${carNowProject.slug}`,
     sourceLabel: 'View project',
@@ -358,7 +337,7 @@ export const skills = {
     'Zod',
     'Tailwind CSS',
     'shadcn/ui',
-    'Technical SEO',
+    'Technical SEO / GEO',
   ],
   backend: [
     'Node.js',
